@@ -1,27 +1,27 @@
-
 # AutoPulse – Daily Automotive Intelligence Agent
 
-AutoPulse is an AI-powered daily automotive intelligence agent that collects the latest news from multiple automotive and electric vehicle sources, generates concise industry highlights, identifies supported industry trends, and suggests social media content ideas.
+## Overview
 
-## Project Overview
+AutoPulse is a Python-based AI-powered automotive intelligence agent that automatically collects the latest automotive and electric vehicle (EV) news, analyzes the articles using a locally running Large Language Model (LLM), and generates a daily industry digest.
 
-AutoPulse automates the process of gathering and understanding automotive industry updates using RSS feeds and a locally running AI model.
+It helps users stay updated on important automotive developments, emerging industry trends, and social media content opportunities.
 
 ## Features
 
-- Collects news from five automotive RSS sources.
-- Filters articles relevant to the automotive and EV industry.
+- Collects automotive news from multiple RSS feeds.
 - Removes duplicate articles.
-- Selects diverse articles from different sources.
-- Generates five important news highlights.
-- Identifies industry trends when sufficient supporting evidence exists.
-- Validates original article links.
-- Checks digest structure and quality.
+- Filters relevant automotive and EV news.
+- Uses AI to generate five important news highlights.
+- Identifies industry trends only when sufficient supporting articles are available.
 - Generates three social media content ideas.
-- Removes Markdown heading and emphasis symbols from the final digest.
-- Saves daily reports and maintains an archive.
+- Validates article source links.
+- Performs basic digest quality checks.
+- Saves daily reports automatically.
+- Maintains an archive of previously generated digests.
 
 ## News Sources
+
+AutoPulse collects news from the following sources:
 
 1. Electrek
 2. Green Car Reports
@@ -50,7 +50,7 @@ AutoPulse/
 │   └── summarizer.py
 │
 ├── output/
-│   ├── AutoPulse_Digest_DATE.md
+│   ├── AutoPulse_Digest_YYYY-MM-DD.md
 │   └── archive/
 │
 ├── .env
@@ -62,44 +62,42 @@ AutoPulse/
 
 ## Installation and Setup
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Jithisha_G/AutoPulse.git
+git clone https://github.com/JithishaG/AutoPulse.git
 cd AutoPulse
 ```
 
-### 2. Create a Virtual Environment
+### 2. Create a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-### 3. Activate the Environment
+### 3. Activate the virtual environment
 
 Windows:
 
-```powershell
+```bash
 venv\Scripts\activate
 ```
 
-### 4. Install Dependencies
+### 4. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Install and Start Ollama
+### 5. Install the AI model
 
-Install Ollama and download the required model:
+Make sure Ollama is installed and running.
 
 ```bash
 ollama pull qwen2.5:3b
 ```
 
-Ensure Ollama is running before executing AutoPulse.
-
-### 6. Run the Application
+### 6. Run AutoPulse
 
 ```bash
 python main.py
@@ -107,24 +105,26 @@ python main.py
 
 ## Output
 
-AutoPulse generates a daily industry digest containing:
+After execution, AutoPulse generates a daily digest containing:
 
-- Important automotive and EV news highlights.
-- Industry trends supported by available articles.
-- Social media content ideas.
+- Five important automotive news highlights.
+- Verified article source links.
+- Supported industry trends, when sufficient evidence is available.
+- Three social media content ideas.
 
-Reports are saved in the output directory, with additional copies maintained in the archive directory.
+Generated reports are saved in the `output/` directory, with additional copies maintained in `output/archive/`.
 
 ## Accuracy and Validation
 
-AutoPulse includes validation mechanisms to improve the reliability of generated reports:
+AutoPulse includes validation mechanisms to improve the reliability of generated content:
 
-- Source links are checked against collected article URLs.
-- Duplicate and repetitive news articles are filtered.
-- Digest structure is checked.
-- Industry trends with insufficient supporting article evidence are excluded.
+- Duplicate article filtering.
+- Source link verification.
+- News relevance filtering.
+- Trend evidence checking.
+- Digest structure and quality validation.
 
-Trend validation uses article-title keyword similarity as a conservative heuristic. It does not independently establish factual relationships.
+Unsupported industry trends are excluded when sufficient supporting evidence is unavailable.
 
 ## Future Enhancements
 
@@ -132,15 +132,16 @@ Trend validation uses article-title keyword similarity as a conservative heurist
 - Email delivery of daily digests.
 - Interactive dashboard.
 - Sentiment analysis of automotive news.
-- Advanced topic clustering.
-- Historical trend analysis.
+- Advanced industry trend analysis.
+- Historical trend comparison.
 
 ## Author
 
-Jithisha G.
-
+Jithisha G.  
 B.Tech – Artificial Intelligence and Data Science
 
-## Project Purpose
+GitHub: https://github.com/JithishaG
 
-Built to explore AI-powered news aggregation, natural language processing, information validation, and automated industry intelligence.
+---
+
+AutoPulse – Turning automotive news into daily intelligence.
